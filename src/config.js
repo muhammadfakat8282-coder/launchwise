@@ -5,7 +5,7 @@
 module.exports = {
   siteName: 'Launchwise',
   tagline: 'Launch smarter. Grow faster.',
-  domain: 'https://launchwise.co',      // change to your real domain
+  domain: 'https://muhammadfakat8282-coder.github.io/launchwise', // change when you buy a domain
   supportEmail: 'hello@launchwise.co',  // change to your real email
   legalName: 'Launchwise',              // your name or company name for legal pages
   country: 'Tajikistan',

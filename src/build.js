@@ -175,7 +175,7 @@ legal('refund.html', 'Refund Policy', `
 <h2>14-day money-back guarantee</h2><p>If a product is not right for you, email <a href="mailto:${C.supportEmail}">${C.supportEmail}</a> within 14 days of purchase with your order email. We will refund you in full, usually within 5 business days.</p>
 <h2>Abuse</h2><p>We may decline refunds where there is a clear pattern of buying and refunding products.</p>`);
 
-write('404.html', layout({ title: 'Page not found — Launchwise', desc: 'Not found', body: `<div class="legal" style="text-align:center"><h1>Lost in orbit 🚀</h1><p>This page does not exist.</p><a class="btn" href="https://launchwise.co/">Back home</a></div>` }));
+write('404.html', layout({ title: 'Page not found — Launchwise', desc: 'Not found', body: `<div class="legal" style="text-align:center"><h1>Lost in orbit 🚀</h1><p>This page does not exist.</p><a class="btn" href="https://muhammadfakat8282-coder.github.io/launchwise/">Back home</a></div>` }));
 
 // ---------- Static assets ----------
 fs.copyFileSync(path.join(__dirname, 'styles.css'), path.join(OUT, 'assets/styles.css'));

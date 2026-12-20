@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://launchwise.co/sitemap.xml
+Sitemap: https://muhammadfakat8282-coder.github.io/launchwise/sitemap.xml
