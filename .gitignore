@@ -1,0 +1,6 @@
+# Paid product files must NEVER be public
+products/*/dist/
+products/cold-email-playbook/
+*.zip
+node_modules/
+.DS_Store
