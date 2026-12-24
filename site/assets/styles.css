@@ -115,3 +115,11 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer a{text-decoration:none;margin-right:18px}
 footer a:hover{color:var(--orange)}
+.ptable{display:flex;flex-direction:column;gap:18px}
+.prow{display:grid;grid-template-columns:1fr 240px;gap:28px;background:#fff;border:1px solid var(--line,#E7E0D8);border-radius:16px;padding:26px}
+.prow.bundle{border:2px solid #FF5A1F}
+.prow h3{margin:0 0 4px}.prow .fmt{color:var(--slate);font-size:14px;margin-bottom:10px}
+.prow .checks li{font-size:14px}
+.pbuy{align-self:center;text-align:center}.pbuy .price{font-size:36px;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.pbuy .price s{font-size:18px;color:#94a3b8;margin-left:8px;font-weight:500}
+@media(max-width:720px){.prow{grid-template-columns:1fr}.nav nav{flex-wrap:wrap;gap:10px}}

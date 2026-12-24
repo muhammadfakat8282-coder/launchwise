@@ -28,18 +28,17 @@ const layout = ({ title, desc, body, root = '', canonical = '' }) => `<!DOCTYPE 
 </head><body>
 <header class="nav"><div class="wrap">
   <a href="${root}index.html" aria-label="Launchwise home"><img src="${root}assets/logo.svg" alt="Launchwise"></a>
-  <nav><a href="${root}index.html#products">Products</a><a href="${root}free.html">Free guide</a><a href="${root}index.html#faq">FAQ</a>
+  <nav><a href="${root}index.html#products">Products</a><a href="${root}pricing.html">Pricing</a><a href="${root}free.html">Free guide</a><a href="${root}terms.html">Terms</a><a href="${root}privacy.html">Privacy</a>
   <a class="btn" href="${root}products/launchwise-bundle.html">Get the bundle</a></nav>
 </div></header>
 <main>${body}</main>
 <footer><div class="wrap">
   <div><img src="${root}assets/logo.svg" alt="Launchwise" style="height:28px"><div style="margin-top:8px">© ${new Date().getFullYear()} ${esc(C.legalName)}. ${esc(C.tagline)}</div></div>
-  <div><a href="${root}terms.html">Terms</a><a href="${root}privacy.html">Privacy</a><a href="${root}refund.html">Refunds</a><a href="mailto:${C.supportEmail}">Contact</a>
+  <div><a href="${root}pricing.html">Pricing</a><a href="${root}terms.html">Terms of Service</a><a href="${root}privacy.html">Privacy Policy</a><a href="${root}refund.html">Refund Policy</a><a href="mailto:${C.supportEmail}">Contact</a>
   <a href="${C.social.instagram}">Instagram</a><a href="${C.social.x}">X</a><a href="${C.social.linkedin}">LinkedIn</a></div>
 </div></footer>
 <script>window.LW={url:${JSON.stringify(C.supabaseUrl)},key:${JSON.stringify(C.supabaseAnonKey)},root:${JSON.stringify(root)}};</script>
 <script src="${root}assets/app.js" defer></script>
-<script src="https://app.lemonsqueezy.com/js/lemon.js" defer></script>
 </body></html>`;
 
 const subForm = (source, label = 'Send me the free guide') => `
@@ -118,7 +117,7 @@ write('index.html', home);
 // ---------- Product pages ----------
 for (const p of P) {
   const buy = p.status === 'available' && p.checkoutUrl
-    ? `<a class="btn block${p.checkoutUrl.includes('lemonsqueezy') ? ' lemonsqueezy-button' : ''}" href="${esc(p.checkoutUrl)}">Buy now — $${p.price}</a>`
+    ? `<a class="btn block" href="${esc(p.checkoutUrl)}">Buy now — $${p.price}</a>`
     : `<p style="margin:16px 0 10px;font-weight:600">Launching soon. Join the waitlist for a launch discount:</p>${subForm('waitlist:' + p.slug, 'Notify me')}`;
   const body = `
 <section class="pp"><div class="wrap">
@@ -141,6 +140,28 @@ for (const p of P) {
   write(`products/${p.slug}.html`, layout({ title: `${p.name} — ${C.siteName}`, desc: p.short, body, root: '../', canonical: `products/${p.slug}.html` }));
 }
 
+
+// ---------- Pricing page ----------
+write('pricing.html', layout({
+  title: `Pricing — ${C.siteName}`,
+  desc: 'Simple one-time prices for every Launchwise product. No subscriptions.',
+  canonical: 'pricing.html',
+  body: `
+<section class="s"><div class="wrap">
+  <div class="s-head"><span class="eyebrow">Pricing</span><h2>Simple, one-time prices</h2>
+  <p style="color:var(--slate)">All prices in USD. Pay once, download instantly, keep it forever. No subscriptions, no hidden fees. Sales tax/VAT is calculated at checkout by our payment partner, Dodo Payments (merchant of record).</p></div>
+  <div class="ptable">${P.map(p => `
+  <div class="prow${p.bundle ? ' bundle' : ''}">
+    <div class="pinfo"><h3>${p.emoji} ${esc(p.name)}</h3><div class="fmt">${esc(p.format)}</div>
+      <ul class="checks">${p.includes.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>
+    <div class="pbuy"><div class="price">$${p.price}${p.oldPrice ? `<s>$${p.oldPrice}</s>` : ''}</div><div class="fine">One-time payment</div>
+      <a class="btn block" href="products/${p.slug}.html">${p.status === 'available' && p.checkoutUrl ? 'Buy now' : 'View details'}</a>
+      ${p.status === 'available' ? '' : '<div class="fine" style="margin-top:6px">Launching soon</div>'}</div>
+  </div>`).join('')}</div>
+  <p style="margin-top:28px;color:var(--slate)">Every purchase includes: instant download, free lifetime updates and a 14-day money-back guarantee (<a href="refund.html">Refund Policy</a>). By purchasing you agree to our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>. Questions: <a href="mailto:${C.supportEmail}">${C.supportEmail}</a></p>
+</div></section>`,
+}));
+
 // ---------- Free guide landing page ----------
 write('free.html', layout({
   title: `Free: 30 Content Ideas in 30 Days — ${C.siteName}`,
@@ -158,7 +179,7 @@ write('free.html', layout({
 const legal = (file, title, html) => write(file, layout({ title: `${title} — ${C.siteName}`, desc: title, canonical: file, body: `<div class="legal"><h1>${title}</h1><p class="fine">Last updated: ${new Date().toISOString().slice(0, 10)}</p>${html}</div>` }));
 legal('terms.html', 'Terms of Service', `
 <p>These terms apply to purchases from ${esc(C.siteName)} ("we", "us"). By buying or downloading a product you agree to them.</p>
-<h2>Payments</h2><p>Orders are processed by our payment partner, which acts as the merchant of record and handles payment, invoicing and sales tax. Prices are in USD.</p>
+<h2>Payments</h2><p>Orders are processed by Dodo Payments, our payment partner, which acts as the merchant of record and handles payment, invoicing and sales tax. Prices are in USD.</p>
 <h2>License</h2><p>When you buy a product you get a personal, non-transferable license to use it for your own business and client work. You may not resell, share, redistribute or publish the files, in whole or in part, or include them in a product you sell.</p>
 <h2>Delivery</h2><p>Products are digital and delivered by download link immediately after payment. Nothing is shipped.</p>
 <h2>No guarantee of results</h2><p>Our products are educational. Results depend on your effort, market and circumstances. We do not promise any specific income or outcome.</p>
@@ -182,7 +203,7 @@ fs.copyFileSync(path.join(__dirname, 'styles.css'), path.join(OUT, 'assets/style
 fs.copyFileSync(path.join(__dirname, 'app.js'), path.join(OUT, 'assets/app.js'));
 const pdf = path.join(__dirname, '../products/free-30-content-ideas/Launchwise-30-Content-Ideas.pdf');
 if (fs.existsSync(pdf)) { fs.mkdirSync(path.join(OUT, 'downloads'), { recursive: true }); fs.copyFileSync(pdf, path.join(OUT, 'downloads/Launchwise-30-Content-Ideas.pdf')); }
-const urls = ['', 'free.html', ...P.map(p => `products/${p.slug}.html`), 'terms.html', 'privacy.html', 'refund.html'];
+const urls = ['', 'pricing.html', 'free.html', ...P.map(p => `products/${p.slug}.html`), 'terms.html', 'privacy.html', 'refund.html'];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${C.domain}/${u}</loc></url>`).join('')}</urlset>`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${C.domain}/sitemap.xml\n`);
 console.log('Built site →', OUT);
