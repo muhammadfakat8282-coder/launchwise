@@ -4,3 +4,4 @@ products/cold-email-playbook/
 *.zip
 node_modules/
 .DS_Store
+products/ai-prompts/
